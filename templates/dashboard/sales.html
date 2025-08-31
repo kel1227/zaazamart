@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Riwayat Penjualan</h2>
+  <table class="table card">
+    <tr>
+      <th>Order</th><th>Tanggal</th><th>Produk</th><th>Qty</th><th>Harga</th><th>Subtotal</th><th>Alamat Pembeli</th>
+    </tr>
+    {% for r in rows %}
+      <tr>
+        <td>#{{ r['order_id'] }}</td>
+        <td>{{ r['created_at'] }}</td>
+        <td>{{ r['product_name'] }}</td>
+        <td>{{ r['quantity'] }}</td>
+        <td>Rp {{ '%.0f' % r['price'] }}</td>
+        <td>Rp {{ '%.0f' % (r['quantity'] * r['price']) }}</td>
+        <td>
+          <div>{{ r['shipping_name'] }}</div>
+          <div class="muted">{{ r['shipping_address_line'] }}, {{ r['shipping_city'] }}, {{ r['shipping_postal_code'] }}</div>
+          <div class="muted">Telp: {{ r['shipping_phone'] }}</div>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="7">Belum ada penjualan.</td></tr>
+    {% endfor %}
+  </table>
+{% endblock %}

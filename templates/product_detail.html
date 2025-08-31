@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="grid cols-2">
+    <div class="card" style="overflow:hidden; max-width:640px;">
+      {% if media and media|length > 0 %}
+        <div class="slider-container" style="position:relative; overflow:hidden; border-radius:12px;">
+          <div class="slider-wrapper" style="display:flex; transition: transform 0.6s ease;">
+            {% for m in media %}
+              {% if m['media_type'] == 'image' %}
+                <img class="slide" src="{{ url_for('uploaded_file', filename=m['file_path']) }}" alt="media {{ loop.index }}" style="width:640px; flex-shrink:0; object-fit:cover; border-radius:12px;">
+              {% elif m['media_type'] == 'video' %}
+                <video class="slide" controls style="width:640px; flex-shrink:0; border-radius:12px; background:#000;">
+                  <source src="{{ url_for('uploaded_file', filename=m['file_path']) }}">
+                </video>
+              {% endif %}
+            {% endfor %}
+          </div>
+          <button onclick="prevSlide()" style="position:absolute; top:50%; left:8px; transform:translateY(-50%); background:#0008; color:#fff; border:none; border-radius:50%; padding:8px; cursor:pointer;">‹</button>
+          <button onclick="nextSlide()" style="position:absolute; top:50%; right:8px; transform:translateY(-50%); background:#0008; color:#fff; border:none; border-radius:50%; padding:8px; cursor:pointer;">›</button>
+          <div class="slider-dots" style="position:absolute; bottom:8px; left:50%; transform:translateX(-50%); display:flex; gap:6px;">
+            {% for m in media %}
+              <span class="dot" onclick="goToSlide({ loop.index0 })" style="width:10px; height:10px; border-radius:50%; background:#bbb; display:inline-block; cursor:pointer;"></span>
+            {% endfor %}
+          </div>
+        </div>
+      {% else %}
+        {% set img = product.get('image_filename') or product.get('image_url') %}
+        {% if product.get('image_filename') %}
+          <img src="{{ url_for('uploaded_file', filename=product['image_filename']) }}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        {% elif product.get('image_url') %}
+          <img src="{{ product['image_url'] }}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        {% else %}
+          <img src="{{ url_for('static', filename='uploads/default_avatar.png') }}" style="width:100%; height:100%; object-fit:cover; border-radius:12px;">
+        {% endif %}
+      {% endif %}
+    </div>
+    <div>
+      <h2>{{ product['name'] }}</h2>
+      <div class="price">Rp {{ '%.0f' % product['price'] }}</div>
+      <p class="muted">Penjual: {{ product['seller_name'] }}</p>
+      <p>{{ product['description'] }}</p>
+      <form method="post" action="{{ url_for('add_to_cart', pid=product['id']) }}" class="form">
+        <input type="number" class="input" name="qty" min="1" value="1">
+        <button class="btn primary">Tambahkan ke Keranjang</button>
+      </form>
+    </div>
+  </div>
+
+<script>
+let index = 0;
+let slideInterval;
+
+function showSlide(i) {
+  const wrapper = document.querySelector('.slider-wrapper');
+  const slides = document.querySelectorAll('.slider-wrapper > *');
+  const dots = document.querySelectorAll('.slider-dots .dot');
+  if (!wrapper || slides.length === 0) return;
+  if (i >= slides.length) index = 0;
+  else if (i < 0) index = slides.length - 1;
+  else index = i;
+  wrapper.style.transform = `translateX(${-640 * index}px)`;
+  dots.forEach((dot, idx) => { dot.style.background = idx === index ? "#6c5ce7" : "#bbb"; });
+}
+
+function nextSlide(){ showSlide(index + 1); resetAutoSlide(); }
+function prevSlide(){ showSlide(index - 1); resetAutoSlide(); }
+function goToSlide(i){ showSlide(i); resetAutoSlide(); }
+
+function startAutoSlide(){ slideInterval = setInterval(()=>{ showSlide(index + 1); }, 3000); }
+function resetAutoSlide(){ clearInterval(slideInterval); startAutoSlide(); }
+
+document.addEventListener('DOMContentLoaded', ()=>{ showSlide(0); startAutoSlide(); });
+</script>
+
+{% endblock %}

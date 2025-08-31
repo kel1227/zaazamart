@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Profil Saya</h2>
+<div class="card" style="max-width:720px">
+  <div style="display:flex; gap:16px; align-items:center">
+    <img src="{{ user.avatar_url or url_for('static', filename='uploads/default_avatar.png') }}" alt="avatar" style="width:96px;height:96px;border-radius:9999px;object-fit:cover;border:1px solid #e5e7eb">
+    <div>
+      <div class="muted">Nama</div>
+      <div><strong>{{ user.full_name or user.username }}</strong></div>
+      <div class="muted">Email</div>
+      <div>{{ user.email }}</div>
+    </div>
+  </div>
+  <div style="margin-top:16px">
+    <a class="btn" href="{{ url_for('profile_edit') }}">Edit Profil</a>
+  </div>
+</div>
+{% endblock %}

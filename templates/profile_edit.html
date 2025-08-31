@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Edit Profil</h2>
+<form class="form" method="post" enctype="multipart/form-data" style="max-width:720px">
+  <label>Nama Lengkap</label>
+  <input class="input" type="text" name="full_name" value="{{ user.full_name or '' }}">
+  <label>Ubah Email</label>
+  <input class="input" type="email" name="email" value="{{ user.email }}">
+
+  <label>Avatar (opsional)</label>
+  <input class="input" type="file" name="avatar" accept="image/*">
+
+  <label>Password Baru (opsional)</label>
+  <input class="input" type="password" name="password">
+  <button class="btn primary" type="submit">Simpan</button>
+</form>
+{% endblock %}

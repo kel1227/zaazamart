@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Keranjang</h2>
+  {% if items %}
+  <table class="table card">
+    <tr>
+      <th>Produk</th><th>Qty</th><th>Harga</th><th>Subtotal</th><th>Aksi</th>
+    </tr>
+    {% for it in items %}
+      <tr>
+        <td>{{ it.product['name'] }}</td>
+        <td>
+          <form method="post" action="{{ url_for('update_cart', pid=it.product['id']) }}">
+            <input class="input" type="number" name="qty" min="0" value="{{ it.qty }}" style="max-width:80px;">
+          </form>
+        </td>
+        <td>Rp {{ '%.0f' % it.product['price'] }}</td>
+        <td>Rp {{ '%.0f' % it.subtotal }}</td>
+        <td>
+          <form method="post" action="{{ url_for('update_cart', pid=it.product['id']) }}">
+            <input type="hidden" name="qty" value="0">
+            <button class="btn danger">Hapus</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+  </table>
+  <h3>Total: Rp {{ '%.0f' % total }}</h3>
+  <a class="btn accent" href="{{ url_for('checkout') }}">Lanjut ke Checkout</a>
+  {% else %}
+    <p>Keranjang masih kosong.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,93 @@
+/* hidden logo box */
+.brand .logo{ display:none; }
+/* ZAAZA MART - Gen Z Modern Theme */
+:root{
+  --bg: #0f0f14;
+  --card: #15151d;
+  --text: #eaeaf2;
+  --muted: #9aa0a6;
+  --primary: #7c5cff; /* electric lavender */
+  --accent: #00e5ff;  /* neon cyan */
+  --danger: #ff4d6d;
+  --success: #00d68f;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 18px;
+}
+
+*{ box-sizing: border-box; }
+html, body{
+  margin:0; padding:0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,.18), transparent 60%),
+              radial-gradient(1000px 600px at -10% 10%, rgba(0,229,255,.12), transparent 60%),
+              var(--bg);
+  color: var(--text);
+  min-height: 100%;
+}
+
+a{ color: var(--text); text-decoration: none; }
+a:hover{ opacity:.9; }
+
+.container{ max-width: 1100px; margin: 0 auto; padding: 24px; }
+
+.navbar{
+  position: sticky; top:0; z-index: 100;
+  display:flex; align-items:center; justify-content:space-between;
+  padding: 16px 24px; background: rgba(15,15,20,.7); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+
+.brand{
+  display:flex; align-items:center; gap:12px; font-weight: 800; letter-spacing:.5px;
+}
+.brand .logo{
+  width: 36px; height:36px; border-radius: 12px; background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 6px 18px rgba(124,92,255,.4);
+}
+.nav-links{ display:flex; gap:14px; align-items:center; }
+.badge{ background: var(--primary); padding: 2px 8px; border-radius: 999px; font-size: 12px; }
+
+.btn{
+  padding: 10px 14px; border-radius: 12px; background: #1d1d27; border: 1px solid rgba(255,255,255,.08);
+  transition: transform .1s ease, background .2s ease;
+}
+.btn.primary{ background: linear-gradient(135deg, var(--primary), #5a3dff); color: white; border: none; }
+.btn.accent{ background: linear-gradient(135deg, var(--accent), #00bcd4); color: #001014; border:none; }
+.btn.danger{ background: var(--danger); color: white; border: none; }
+.btn.success{ background: var(--success); color: #001014; border: none; }
+.btn:hover{ transform: translateY(-1px); }
+
+.card{
+  background: var(--card); border: 1px solid rgba(255,255,255,.06);
+  border-radius: var(--radius); box-shadow: var(--shadow);
+}
+
+.grid{ display:grid; gap: 18px; }
+.grid.cols-4{ grid-template-columns: repeat(4,1fr); }
+.grid.cols-3{ grid-template-columns: repeat(3,1fr); }
+.grid.cols-2{ grid-template-columns: repeat(2,1fr); }
+@media (max-width: 960px){ .grid.cols-4{ grid-template-columns: repeat(2,1fr);} }
+@media (max-width: 600px){ .grid.cols-4, .grid.cols-3, .grid.cols-2{ grid-template-columns: 1fr;} }
+
+.product-card img{ width:100%; height:190px; object-fit: cover; border-top-left-radius: var(--radius); border-top-right-radius: var(--radius); }
+.product-card .content{ padding: 14px; display:flex; flex-direction:column; gap:6px; }
+.price{ font-weight: 800; }
+.muted{ color: var(--muted); font-size: 14px; }
+
+.form{ display:flex; flex-direction: column; gap: 12px; }
+.input, .textarea{
+  width:100%; padding: 12px 14px; border-radius: 12px; background: #101018; color:var(--text);
+  border: 1px solid rgba(255,255,255,.08);
+}
+.textarea{ min-height: 120px; resize: vertical; }
+fieldset{ border:none; padding:0; margin:0; }
+
+.table{ width:100%; border-collapse: collapse; }
+.table th, .table td{ padding: 12px 10px; border-bottom: 1px solid rgba(255,255,255,.08); text-align: left; }
+.table tr:hover{ background: rgba(255,255,255,.03); }
+
+.alert{ padding: 12px 14px; border-radius: 12px; margin: 8px 0; }
+.alert.error{ background: rgba(255,77,109,.12); border: 1px solid rgba(255,77,109,.4); }
+.alert.success{ background: rgba(0,214,143,.12); border: 1px solid rgba(0,214,143,.4); }
+
+.footer{ text-align:center; padding: 40px 0; color: var(--muted); }
+.badge-pill{ padding:4px 10px; border-radius:999px; background: rgba(255,255,255,.06); font-size:12px; }

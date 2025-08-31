@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Dashboard Penjual</h2>
+  <div class="grid cols-3">
+    <div class="card" style="padding:16px;">
+      <div class="muted">Pendapatan</div>
+      <div style="font-size:28px; font-weight:800;">Rp {{ '%.0f' % revenue }}</div>
+    </div>
+    <div class="card" style="padding:16px;">
+      <div class="muted">Jumlah Order</div>
+      <div style="font-size:28px; font-weight:800;">{{ orders }}</div>
+    </div>
+    <div class="card" style="padding:16px;">
+      <div class="muted">Produk Aktif</div>
+      <div style="font-size:28px; font-weight:800;">{{ my_products }}</div>
+    </div>
+  </div>
+  <div style="display:flex; gap:10px; margin-top:14px;">
+    <a class="btn primary" href="{{ url_for('add_product') }}">+ Tambah Produk</a>
+    <a class="btn" href="{{ url_for('my_products') }}">Produk Saya</a>
+    <a class="btn" href="{{ url_for('sales_history') }}">Riwayat Penjualan</a>
+  </div>
+{% endblock %}

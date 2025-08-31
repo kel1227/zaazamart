@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Pesanan Berhasil</h2>
+  <p>Terima kasih! Order #{{ order['id'] }} telah diproses.</p>
+  <div class="card" style="padding:16px;">
+    <h3>Alamat Pengiriman</h3>
+    <div>{{ address['full_name'] }} — {{ address['phone'] }}</div>
+    <div class="muted">{{ address['address_line'] }}, {{ address['city'] }}, {{ address['postal_code'] }}</div>
+    <hr style="margin:12px 0; border:none; border-top:1px solid rgba(255,255,255,.06)">
+    {% for it in items %}
+      <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06)">
+        <div>{{ it['product_name'] }} × {{ it['quantity'] }}</div>
+        <div>Rp {{ '%.0f' % (it['quantity'] * it['price']) }}</div>
+      </div>
+    {% endfor %}
+    <div style="display:flex; justify-content:space-between; padding:12px 0; font-weight:800;">
+      <div>Ongkir</div>
+      <div>Rp {{ '%.0f' % order['shipping'] }}</div>
+    </div>
+    <div style="display:flex; justify-content:space-between; padding:12px 0; font-weight:800;">
+      <div>Total</div>
+      <div>Rp {{ '%.0f' % order['total'] }}</div>
+    </div>
+    <a class="btn" href="{{ url_for('home') }}">Kembali ke Home</a>
+  </div>
+{% endblock %}

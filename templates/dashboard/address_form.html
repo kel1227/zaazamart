@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+  {% if address %}
+    <h2>Edit Alamat</h2>
+  {% else %}
+    <h2>Tambah Alamat</h2>
+  {% endif %}
+  <form class="form" method="post">
+    <input class="input" name="full_name" placeholder="Nama lengkap" value="{{ address['full_name'] if address else '' }}" required>
+    <input class="input" name="phone" placeholder="No. HP" value="{{ address['phone'] if address else '' }}" required>
+    <textarea class="textarea" name="address_line" placeholder="Alamat lengkap" required>{{ address['address_line'] if address else '' }}</textarea>
+    <input class="input" name="city" placeholder="Kota" value="{{ address['city'] if address else '' }}" required>
+    <input class="input" name="postal_code" placeholder="Kode Pos" value="{{ address['postal_code'] if address else '' }}" required>
+    <label style="display:flex; align-items:center; gap:8px;"><input type="checkbox" name="is_default" {% if address and address['is_default'] %}checked{% endif %}> Jadikan default</label>
+    <button class="btn primary" type="submit">Simpan</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+  <h2>Checkout</h2>
+  <div class="card" style="padding:16px;">
+    <h3>Alamat Pengiriman</h3>
+    <form method="post">
+      {% for a in addrs %}
+        <label style="display:block; margin:8px 0; padding:8px; border-radius:12px; background:rgba(255,255,255,.02);">
+          <input type="radio" name="address" value="{{ a['id'] }}" {% if a['is_default'] %}checked{% endif %}> <strong>{{ a['full_name'] }}</strong> — {{ a['phone'] }}
+          <div class="muted">{{ a['address_line'] }}, {{ a['city'] }}, {{ a['postal_code'] }}</div>
+        </label>
+      {% endfor %}
+
+      <h3>Ringkasan Pesanan</h3>
+      {% for it in items %}
+        <div style="display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.06)">
+          <div>{{ it.product['name'] }} × {{ it.qty }}</div>
+          <div>Rp {{ '%.0f' % it.subtotal }}</div>
+        </div>
+      {% endfor %}
+      <div style="display:flex; justify-content:space-between; padding:12px 0; font-weight:800;">
+        <div>Subtotal</div>
+        <div>Rp {{ '%.0f' % subtotal }}</div>
+      </div>
+      <div style="margin-top:12px;">
+        <div class="muted">Pilih ongkir:</div>
+        {% for o in shipping_options %}
+          <label style="display:block; margin:6px 0;"><input type="radio" name="shipping" value="{{ o.id }}" {% if loop.index == 2 %}checked{% endif %}> {{ o.label }}</label>
+        {% endfor %}
+      </div>
+      <div style="margin-top:12px;">
+        <button class="btn primary" type="submit">Bayar Sekarang</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}
